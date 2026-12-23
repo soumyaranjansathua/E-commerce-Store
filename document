@@ -1,0 +1,254 @@
+PROJECT DOCUMENTATION
+MERN STACK
+E-COMMERCE STORE
+A full-stack online shopping web application
+
+Project Type	Full-Stack Web Development
+Technology Stack	MongoDB, Express.js, React.js, Node.js
+Document Purpose	Project planning and development guide
+Prepared For	BCA / Portfolio Project
+Prepared as a practical guide for designing, building, testing and deploying an e-commerce website.
+ 
+Table of Contents
+•	1. Project Overview
+•	2. Problem Statement
+•	3. Project Objectives
+•	4. Scope of the Project
+•	5. Users and Roles
+•	6. Functional Requirements
+•	7. Non-Functional Requirements
+•	8. Technology Stack
+•	9. Main Website Modules and Pages
+•	10. System Architecture
+•	11. Database Design
+•	12. API Endpoint Plan
+•	13. Suggested Folder Structure
+•	14. Development Roadmap
+•	15. Testing Plan
+•	16. Security Considerations
+•	17. Deployment Plan
+•	18. Future Enhancements
+•	19. Expected Outcome
+•	20. Conclusion
+1. Project Overview
+The MERN Stack E-Commerce Store is a web application that allows customers to browse products, search and filter items, add products to a shopping cart, place orders and view their order history. An administrator can manage products, categories, customers and orders through a protected admin area.
+The application will use MongoDB as the database, Express.js and Node.js for the backend API, and React.js for the user interface. The project will follow a client-server architecture.
+2. Problem Statement
+Traditional shopping requires customers to visit a physical store and check product availability in person. A web-based e-commerce platform can make shopping more convenient by allowing customers to explore products, compare prices and place orders online. The system also gives the store administrator a central place to manage products and customer orders.
+3. Project Objectives
+•	Build a responsive and user-friendly online shopping website.
+•	Allow users to register, log in and manage their profiles.
+•	Display products with images, prices, descriptions and categories.
+•	Provide product search, sorting and filtering.
+•	Allow customers to add, update and remove cart items.
+•	Allow customers to place orders and view order status.
+•	Provide an admin dashboard to manage products and orders.
+•	Store application data securely in MongoDB.
+•	Deploy the frontend and backend so the project can be accessed online.
+4. Scope of the Project
+Included in the first version (MVP)
+•	Customer registration and login.
+•	Product listing and product details.
+•	Search and category-based filtering.
+•	Shopping cart and checkout.
+•	Cash on Delivery (COD) as the initial payment option.
+•	Order placement and order history.
+•	Admin product and order management.
+Not required for the first version
+•	Multi-vendor seller accounts.
+•	Live delivery partner tracking.
+•	Complex recommendation algorithms.
+•	International tax and currency support.
+These features can be considered after the basic application works correctly.
+5. Users and Roles
+Role	Main permissions	Example actions
+Guest	View public store content	Browse, search and view products
+Customer	Manage own account and orders	Add to cart, checkout, view orders
+Admin	Manage store data	Create products, update stock, process orders
+6. Functional Requirements
+Feature	Requirement
+Authentication	Register, log in, log out and protect private routes. Store passwords as secure hashes, not plain text.
+Product catalogue	Show product name, images, description, price, category, stock and ratings if implemented.
+Search and filters	Search by product name and filter by category or price range.
+Shopping cart	Add items, change quantities, remove items and calculate subtotal.
+Checkout	Collect delivery address, validate cart and create an order.
+Orders	Save order details and allow customers to view their own orders.
+Admin dashboard	Allow authorized admins to create, edit and delete products and update order status.
+7. Non-Functional Requirements
+•	Usability: pages should be simple and easy to navigate.
+•	Responsiveness: the layout should work on mobile, tablet and desktop screens.
+•	Performance: images should be optimized and API requests should return efficiently.
+•	Reliability: invalid requests and server errors should be handled clearly.
+•	Security: validate input, protect private routes and enforce role-based access.
+•	Maintainability: keep frontend components, backend routes and database models organized.
+8. Technology Stack
+Technology	Purpose
+MongoDB	NoSQL database for users, products, carts and orders.
+Mongoose	Object data modelling and schema validation for MongoDB.
+Express.js	Backend framework for creating REST API routes and middleware.
+Node.js	JavaScript runtime for the backend server.
+React.js	Frontend library for building reusable UI components.
+React Router	Navigation between pages.
+Axios or Fetch	Send HTTP requests from React to the backend.
+Tailwind CSS or Bootstrap	Responsive styling and layout.
+JWT + bcrypt	Authentication token handling and password hashing.
+Cloudinary or similar	Optional hosted product image storage.
+Git and GitHub	Version control and source code hosting.
+Postman	API testing during development.
+9. Main Website Modules and Pages
+Home page: Navigation bar, hero section, featured products, categories and footer.
+Shop / Product listing: Product grid with search, filters, sorting and pagination.
+Product details: Product images, description, price, stock and Add to Cart button.
+Register / Login: Forms for customer account creation and login.
+Cart: Cart items, quantities, subtotal and remove/update controls.
+Checkout: Delivery address, order summary and place-order action.
+My Orders: Customer order history and order details.
+Profile: Customer name, email and saved address information.
+Admin dashboard: Summary cards and links to product and order management.
+Admin product management: Create, update, delete and view products.
+Admin order management: View orders and update their status.
+10. System Architecture
+The React frontend communicates with the Express backend through HTTP requests. The backend validates requests, checks authentication and permissions, runs application logic, and reads or writes data through Mongoose in MongoDB.
+1.	User opens the React website in a browser.
+2.	React sends an API request to the Node.js/Express server.
+3.	Express routes pass the request through validation and authentication middleware when required.
+4.	Controllers execute the required business logic.
+5.	Mongoose communicates with MongoDB.
+6.	The backend sends a JSON response to React.
+7.	React updates the page based on the response.
+11. Database Design
+Suggested collections and important fields are listed below. Add indexes and validation where appropriate.
+Collection	Suggested fields
+User	name, email (unique), passwordHash, role, phone, addresses, createdAt
+Product	name, description, price, images, category, stock, brand, isActive, createdAt
+Category	name, slug, description, image
+Order	user, items, shippingAddress, subtotal, shippingFee, totalAmount, paymentMethod, paymentStatus, orderStatus, createdAt
+Cart (optional)	user, items [{ product, quantity }], updatedAt
+Important design notes: store product references and quantity in order items, but also save a snapshot of the product name and price at the time of purchase. This prevents old orders from changing when a product is later renamed or repriced. Calculate totals on the server instead of trusting totals sent by the browser.
+12. API Endpoint Plan
+Example REST API routes. The exact request body and response format should be defined during implementation.
+Method	Endpoint	Purpose
+POST	/api/auth/register	Create a customer account
+POST	/api/auth/login	Log in
+GET	/api/products	Get product list; support search and filters
+GET	/api/products/:id	Get one product
+POST	/api/products	Create product (admin)
+PUT	/api/products/:id	Update product (admin)
+DELETE	/api/products/:id	Delete product (admin)
+GET	/api/categories	Get categories
+GET	/api/cart	Get current user's cart
+POST	/api/cart/items	Add an item to cart
+PATCH	/api/cart/items/:productId	Update cart item quantity
+DELETE	/api/cart/items/:productId	Remove cart item
+POST	/api/orders	Place an order
+GET	/api/orders/my	Get logged-in customer's orders
+GET	/api/admin/orders	Get all orders (admin)
+PATCH	/api/admin/orders/:id/status	Update order status (admin)
+13. Suggested Folder Structure
+ecommerce-store/
+│
+├── client/                      # React frontend
+│   ├── public/
+│   └── src/
+│       ├── assets/
+│       ├── components/
+│       ├── pages/
+│       ├── layouts/
+│       ├── context/              # Auth and cart state (or use another state tool)
+│       ├── services/             # API request functions
+│       ├── hooks/
+│       ├── utils/
+│       ├── App.jsx
+│       └── main.jsx
+│
+├── server/                      # Node + Express backend
+│   ├── config/                  # Database connection
+│   ├── controllers/
+│   ├── middleware/
+│   ├── models/
+│   ├── routes/
+│   ├── utils/
+│   ├── app.js
+│   └── server.js
+│
+├── .gitignore
+└── README.md
+14. Development Roadmap
+Phase 1 – Planning and setup
+Finalize features, create GitHub repository, set up React and Express projects, connect MongoDB.
+Phase 2 – Frontend foundation
+Build navbar, footer, home page, product cards, product listing and responsive layouts.
+Phase 3 – Backend foundation
+Create Mongoose models, Express routes, controllers, error handling and product APIs.
+Phase 4 – Authentication
+Implement registration, login, password hashing, authentication middleware and admin role checks.
+Phase 5 – Cart and checkout
+Build cart operations, address form, server-side total calculation and order creation.
+Phase 6 – Admin features
+Build admin dashboard, product CRUD and order status management.
+Phase 7 – Testing and refinement
+Test APIs, fix bugs, validate forms, improve responsive design and accessibility.
+Phase 8 – Deployment
+Deploy frontend and backend, configure environment variables and production database access.
+15. Testing Plan
+•	Register with valid and invalid details.
+•	Check that duplicate email registration is rejected.
+•	Log in with correct and incorrect passwords.
+•	Verify that private customer and admin routes reject unauthorized users.
+•	Search products and test category and price filters.
+•	Add products to cart and update or remove quantities.
+•	Check stock validation and prevent ordering unavailable quantities.
+•	Place an order and verify the saved order total and address.
+•	Confirm customers can only view their own orders.
+•	Confirm non-admin users cannot access admin APIs.
+•	Test the website on mobile, tablet and desktop screen sizes.
+16. Security Considerations
+•	Never store plain-text passwords; hash passwords using bcrypt or an equivalent password-hashing library.
+•	Keep secrets such as database URLs and JWT secrets in environment variables.
+•	Validate and sanitize incoming data on the server.
+•	Use authentication middleware and role-based authorization for protected endpoints.
+•	Do not trust prices, discounts, stock values or totals sent by the frontend; verify them on the server.
+•	Use HTTPS in production and configure CORS for the intended frontend origin.
+•	Use secure cookie settings if authentication tokens are stored in cookies.
+•	Avoid exposing stack traces or sensitive configuration in production error responses.
+•	Add rate limiting and sensible request-size limits to reduce abuse.
+17. Deployment Plan
+•	Frontend: deploy the React application using a hosting platform such as Vercel or Netlify.
+•	Backend: deploy the Node.js/Express API using a Node-compatible hosting service.
+•	Database: use MongoDB Atlas or another managed MongoDB deployment.
+•	Configure production environment variables for the database connection, token secret and frontend URL.
+•	Set the correct CORS origin and test all production API routes.
+•	Add a README containing project overview, features, setup steps, environment variable names and screenshots.
+18. Future Enhancements
+•	Online payments through a payment gateway such as Razorpay or Stripe, after completing the basic checkout flow.
+•	Product reviews and ratings.
+•	Wishlist and saved products.
+•	Coupons, discounts and promotional banners.
+•	Email or SMS order notifications.
+•	Order tracking and cancellation workflow.
+•	Product recommendations.
+•	Sales reports and analytics for administrators.
+•	Multiple product images and image upload management.
+19. Expected Outcome
+The completed project should provide a working online store where customers can browse products, manage a cart and place orders. Administrators should be able to manage products and process orders. The project will demonstrate practical skills in React, REST APIs, Node.js, Express, MongoDB, authentication, CRUD operations, responsive UI development, testing and deployment.
+20. Conclusion
+The MERN Stack E-Commerce Store is a practical full-stack development project that combines frontend, backend and database technologies. Building it in stages—from product browsing to authentication, cart, orders and admin management—will make the project easier to understand, test and maintain. The first goal should be a secure and reliable minimum viable product, followed by optional advanced features.
+Appendix A – Environment Variables (example names)
+# server/.env
+PORT=5000
+MONGODB_URI=your_mongodb_connection_string
+JWT_SECRET=your_long_random_secret
+CLIENT_URL=http://localhost:5173
+
+# client/.env
+VITE_API_BASE_URL=http://localhost:5000/api
+Do not commit real secrets or .env files to GitHub. Add them to .gitignore and configure production values in the hosting platform.
+Appendix B – Recommended Build Order
+8.	Create the React frontend and Express backend.
+9.	Connect MongoDB and create the Product model.
+10.	Build product APIs and display products in React.
+11.	Add registration and login.
+12.	Add cart functionality.
+13.	Build checkout and order APIs.
+14.	Create the admin dashboard and management APIs.
+15.	Test, polish and deploy the application.
